@@ -35,7 +35,7 @@ BBR Enhed.adresseIdentificerer ─────────┘
 
 `<` markerer "mange til en": flere CVR-enheder og flere BBR-enheder kan dele samme adresse.
 
-## Kæden i cvr_filter.py
+## Kæden i data_filter.py
 
 | Funktion                    | Gør                                                             | Join                                              |
 | --------------------------- | --------------------------------------------------------------- | ------------------------------------------------- |
