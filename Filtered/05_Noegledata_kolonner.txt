@@ -1,0 +1,18 @@
+Kolonne	Beskrivelse
+CVRNummer	Virksomhedens offentlige 8-cifrede CVR-nummer. Tom hvis der ikke findes en tilhørende virksomhedspost.
+virksomhed_status	Virksomhedens status i CVR (fx aktiv). Kun aktive virksomheder indgår.
+virksomhedsform_kode	Kode for virksomhedens nuværende virksomhedsform (fx 80). Nyeste form pr. virksomhed.
+virksomhedsform_tekst	Tekst for virksomhedsformen (fx Anpartsselskab, Enkeltmandsvirksomhed).
+adressebetegnelse	Læsbar adresse fra DAR (fx Olof Palmes Allé 11G, 2. tv, 8200 Aarhus N).
+hovedbranche_kode	Virksomhedens hovedbranche som DB07-branchekode (sekvens 0, dvs. ikke bibrancher).
+hovedbranche_tekst	Tekst for hovedbranchen (fx Bogføring og revision; skatterådgivning).
+bbr_antal_enheder	Antal eksisterende BBR-enheder registreret på adressen (livscyklus 6 = Opført og 9 = Afsluttet). 0 hvis ingen BBR-enheder findes på adressen.
+bbr_anvendelser	De distinkte BBR-anvendelseskoder på adressen, semikolon-adskilt og sorteret efter kode (fx 321;323).
+bbr_anvendelser_tekst	Samme anvendelser som læsbar tekst, i samme rækkefølge som bbr_anvendelser (fx Enhed til kontor; Enhed til lager).
+
+Bemærkninger
+Filen indeholder én række pr. aktiv virksomhed × adresse i Aarhus Kommune (kommunekode 751). En virksomhed med flere adresser optræder i flere rækker.
+BBR pr. adresse, ikke pr. enhed: Et adresse-UUID dækker hele indgangen. Når bbr_antal_enheder er 1, er anvendelsen entydig; ved mange enheder kan man ikke afgøre hvilken enhed (og dermed hvilken anvendelse) virksomheden bruger.
+Nuværende værdier: Både virksomhedsform og hovedbranche er den aktuelle/seneste registrering pr. virksomhed.
+Tomme felter: Et lille antal aktive enheder mangler virksomheds-stamdata; for dem er CVRNummer, virksomhedsform og hovedbranche tomme.
+Forskellige kodesystemer: Branche er en DB07-kode, mens BBR-anvendelse er en BBR-anvendelseskode — de to skal mappes mod hinanden separat.
